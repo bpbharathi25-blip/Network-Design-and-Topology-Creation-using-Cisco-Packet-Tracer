@@ -1,296 +1,238 @@
-# Network-Design-and-Topology-Creation-using-Cisco-Packet-Tracer
+# Network Design and Topology Creation using Cisco Packet Tracer
 
 ## 1. Project Overview
 
-Network Design and Topology Creation is a networking workshop focused on planning and designing enterprise-level network infrastructures using Cisco Packet Tracer.
+This project focuses on designing and documenting three different enterprise network topologies using Cisco Packet Tracer. It demonstrates Campus LAN design, Branch Office connectivity, and Multi-Layer Enterprise Network architecture.
 
-The project explores three different enterprise networking scenarios: Campus LAN, Branch Office Network, and Multi-Layer Enterprise Network. Each design consists of multiple networking devices, including routers, switches, workstations, servers, and other end devices.
+The project covers network topology creation, VLAN segmentation, IPv4 addressing, static routing, DHCP configuration, and network connectivity verification.
 
-The main objective is to understand how different network components are organized, interconnected, and managed to establish reliable communication between devices and network segments.
+The main objective is to understand how networking devices are interconnected and how communication is established between different network segments in an enterprise environment.
 
-The designs follow fundamental CCNA networking concepts, including IPv4 addressing, subnetting, VLAN segmentation, routing, DHCP, and hierarchical network architecture.
+## 2. Objectives
 
-## 2. Project Objectives
-
-- Understand enterprise network architecture and topology design.
-- Design three different network scenarios using Cisco Packet Tracer.
-- Identify the appropriate networking devices for different environments.
-- Plan IPv4 addressing and subnet allocation.
-- Understand VLAN segmentation and inter-VLAN communication.
-- Explore static routing between geographically separated networks.
-- Understand DHCP and centralized server management.
-- Study network connectivity, scalability, and reliability.
+- Design three different enterprise network topologies.
+- Understand the roles of routers, switches, PCs, and servers.
+- Implement logical network segmentation using VLANs.
+- Understand IPv4 addressing and subnetting.
+- Understand static routing between different networks.
+- Explore DHCP services for automatic IP address allocation.
+- Verify network connectivity using ping and Cisco IOS commands.
 
 ## 3. Tools and Technologies
 
-| Category | Technologies |
+| Category | Technology |
 |---|---|
 | Network Simulation | Cisco Packet Tracer |
-| Networking Devices | Routers, Switches, PCs, Servers |
+| Network Devices | Routers, Switches, PCs, Servers |
 | Network Protocol | TCP/IP |
 | Addressing | IPv4 |
 | Network Segmentation | VLAN |
-| Routing | Static Routing, Inter-VLAN Routing |
+| Routing | Static Routing |
 | IP Management | DHCP |
-| Verification | Ping, Traceroute |
+| Verification | Ping, Traceroute, Cisco IOS Commands |
 
 ---
 
-## 4. Lab 1 – Campus LAN Network Design
+# 4. Lab 1 – Campus LAN Network Design
 
-### 4.1 Introduction
+## 4.1 Overview
 
-A Campus Local Area Network (LAN) is designed to connect different departments within an educational institution or organization. It provides communication between students, faculty members, administration departments, and centralized servers.
+The Campus LAN topology represents a network connecting multiple buildings and departments within an organization. It includes routers, switches, PCs, printers, servers, and cloud connectivity.
 
-The proposed topology uses multiple routers and switches to establish communication between different departments while maintaining network segmentation.
+The network is divided into different departmental segments to improve organization and network traffic management.
 
-### 4.2 Network Components
+## 4.2 Network Components
 
-| Device | Quantity |
-|---|---:|
-| Routers | 3 |
-| Switches | 6 |
-| PCs | 18 |
-| Servers | 2 |
-| IoT Devices | 1 |
-| **Total Nodes** | **30** |
+- Routers for communication between different network segments.
+- Switches for connecting computers and other devices.
+- PCs and printers for departmental connectivity.
+- Servers for providing centralized services.
+- Cloud connectivity for external network communication.
 
-### 4.3 Network Architecture
+## 4.3 Campus LAN Topology
 
-The campus network is divided into different departmental segments.
+The following diagram illustrates the overall campus network structure, including different buildings, departmental connections, routers, switches, and end devices.
 
-- Administration Department – Handles administrative communication.
-- Student Department – Provides connectivity for student workstations.
-- Faculty Department – Supports faculty and academic activities.
-- Server Network – Provides centralized services and resources.
-- IoT Network – Supports connected devices.
-
-### 4.4 Proposed VLAN Segmentation
-
-| VLAN ID | Department | Network |
-|---|---|---|
-| VLAN 10 | Administration | 192.168.10.0/24 |
-| VLAN 20 | Students | 192.168.20.0/24 |
-| VLAN 30 | Faculty | 192.168.30.0/24 |
-| VLAN 40 | Servers | 192.168.40.0/24 |
-
-### 4.5 Network Design and Communication
-
-The routers provide communication between different network segments, while switches connect end devices within each department.
-
-VLAN segmentation helps separate departmental traffic and improves network organization. Inter-VLAN routing enables communication between authorized VLANs.
-
-**Network Topology Diagram – Lab 1**
-
-<img width="800" height="450" alt="image" src="https://github.com/user-attachments/assets/f443634f-15f9-4605-9845-cf5a77ecfe90" />
+<img width="800" height="450" alt="image" src="https://github.com/user-attachments/assets/c60db6f0-067a-47a4-b2a9-84b6edad3559" />
 
 
-*Figure 1: Proposed Campus LAN network topology showing routers, switches, departmental workstations, servers, and network connections.*
+*Figure 1: Campus LAN topology designed using Cisco Packet Tracer.*
+
+## 4.4 VLAN Configuration
+
+Virtual LANs (VLANs) are used to logically separate network devices into different groups. This improves network organization and helps manage departmental traffic.
+
+The VLAN configuration includes:
+
+| VLAN ID | VLAN Name |
+|---|---|
+| 10 | IT |
+| 20 | HR |
+| 30 | SALES |
+| 40 | GUEST |
+
+The `show vlan brief` command is used to verify VLAN status and assigned switch ports.
+
+<img width="754" height="443" alt="02-vlan-configuration" src="https://github.com/user-attachments/assets/9d1471d5-6748-4cba-b7af-c8b439d353f1" />
+
+
+*Figure 2: VLAN configuration and port assignments displayed using the Cisco IOS command.*
 
 ---
 
-## 5. Lab 2 – Branch Office Network Design
+# 5. Lab 2 – Branch Office Network Design
 
-### 5.1 Introduction
+## 5.1 Overview
 
-A Branch Office Network connects a central office with multiple remote branches. Such networks are commonly used by banks, educational institutions, companies, and other organizations operating across different locations.
+The Branch Office network connects a Head Office with two remote branch offices. Each location has its own router and switches to provide local connectivity.
 
-The proposed design establishes communication between the main office and two branch offices using routers, switches, and workstations.
+WAN links connect the routers and allow communication between different office networks.
 
-### 5.2 Network Components
+## 5.2 Network Components
 
-| Device | Quantity |
-|---|---:|
-| Routers | 3 |
-| Switches | 5 |
-| PCs | 20 |
-| Servers | 2 |
-| **Total Nodes** | **30** |
+- Head Office router.
+- Two branch office routers.
+- Network switches for local connectivity.
+- PCs and workstations.
+- WAN links connecting different locations.
 
-### 5.3 Network Architecture
+## 5.3 Branch Office Topology
 
-The network consists of three major sections:
+The topology illustrates the communication structure between the Head Office, Branch Office 01, and Branch Office 02.
 
-- Main Office – Central location responsible for managing the network.
-- Branch Office 1 – Remote office connected to the main office.
-- Branch Office 2 – Another remote location connected through a separate router.
+<img width="1920" height="1080" alt="03-branch-office-topology" src="https://github.com/user-attachments/assets/634593a4-1f42-4594-ba6a-7a682bdcd1f0" />
 
-Each branch maintains its own local network and IP address range.
 
-### 5.4 Proposed IP Addressing Plan
+*Figure 3: Branch Office network topology showing the head office and two remote branches.*
+
+## 5.4 IP Addressing Plan
+
+The network uses separate IPv4 address ranges for different office locations.
 
 | Network Segment | Network Address |
 |---|---|
-| Main Office LAN | 192.168.1.0/24 |
-| Branch Office 1 LAN | 192.168.2.0/24 |
-| Branch Office 2 LAN | 192.168.3.0/24 |
-| Router-to-Router WAN Links | 10.0.0.0/30 and 10.0.0.4/30 |
+| Head Office LAN | 192.168.10.0/24 |
+| Head Office LAN 2 | 192.168.20.0/24 |
+| Branch Office 01 | 192.168.30.0/24 |
+| Branch Office 02 | 192.168.40.0/24 |
+| WAN Link 1 | 10.0.2.0/30 |
+| WAN Link 2 | 11.0.2.0/30 |
+| WAN Link 3 | 12.0.1.0/30 |
 
-### 5.5 Network Design and Communication
+## 5.5 Static Routing Configuration
 
-The main router acts as the central connection point between the main office and branch routers.
+Static routing is used to identify remote networks and forward packets through the appropriate next-hop router.
 
-Static routing is considered to establish communication between different branch networks. Each router maintains routing information to forward packets toward the appropriate destination.
+The `show ip route` command displays directly connected networks and configured static routes.
 
-This design demonstrates how organizations can connect multiple locations through a structured network infrastructure.
-
-**Network Topology Diagram – Lab 2**
-
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/958537eb-82cd-4edf-b765-7c2a00185811" />
+<img width="1043" height="633" alt="04-static-routing-table" src="https://github.com/user-attachments/assets/0416296f-c572-4583-8242-6877fc438d4b" />
 
 
-*Figure 2: Proposed Branch Office network topology showing the main office, remote branches, routers, switches, and connected workstations.*
+*Figure 4: Router routing table displaying connected networks and static routes.*
 
 ---
 
-## 6. Lab 3 – Multi-Layer Enterprise Network Design
+# 6. Lab 3 – Multi-Layer Enterprise Network Design
 
-### 6.1 Introduction
+## 6.1 Overview
 
-A Multi-Layer Enterprise Network is a hierarchical network architecture designed to support large organizations with multiple departments and centralized resources.
+The Multi-Layer Enterprise topology follows a hierarchical network architecture consisting of Core, Distribution, and Access layers.
 
-The proposed design follows a three-layer architecture consisting of the Core Layer, Distribution Layer, and Access Layer.
+This architecture provides organized connectivity between network devices, end users, and centralized services.
 
-### 6.2 Network Components
-
-| Device | Quantity |
-|---|---:|
-| Routers | 3 |
-| Switches | 8 |
-| PCs | 15 |
-| Servers | 4 |
-| **Total Nodes** | **30** |
-
-### 6.3 Three-Layer Network Architecture
+## 6.2 Three-Layer Network Architecture
 
 **1. Core Layer**
 
-The core layer provides high-speed connectivity between different sections of the enterprise network. It acts as the central backbone for network communication.
+Provides high-speed backbone connectivity between different network sections.
 
 **2. Distribution Layer**
 
-The distribution layer connects the core and access layers. It supports routing, network segmentation, and traffic management.
+Connects the core and access layers and manages network traffic between segments.
 
 **3. Access Layer**
 
-The access layer connects end devices such as computers, printers, and other workstations to the enterprise network.
+Connects end devices such as PCs, servers, and other network devices.
 
-### 6.4 Server Farm and DHCP
+## 6.3 Enterprise Network Topology
 
-The proposed enterprise network includes a centralized server farm consisting of four servers.
+The following diagram illustrates the enterprise network architecture, including its different network layers, switches, routers, and connected devices.
 
-The servers can provide services such as:
+<img width="786" height="452" alt="05-enterprise-multilayer-topology" src="https://github.com/user-attachments/assets/9f5192d8-f528-4599-be5b-3bf187d4f3ce" />
 
-- DHCP – Automatically assigns IP addresses to network devices.
-- DNS – Resolves domain names into IP addresses.
-- Web Server – Hosts internal web applications.
-- File Server – Provides centralized file storage and sharing.
+*Figure 5: Multi-Layer Enterprise network topology showing the core, distribution, and access layers.*
 
-### 6.5 Proposed IP Addressing Plan
+## 6.4 DHCP Configuration
 
-| Network Segment | Network Address |
-|---|---|
-| Core Network | 192.168.100.0/24 |
-| Distribution Network | 192.168.110.0/24 |
-| Access Network | 192.168.120.0/24 |
-| Server Farm | 192.168.130.0/24 |
+Dynamic Host Configuration Protocol (DHCP) automatically assigns IP addresses and other network configuration details to client devices.
 
-### 6.6 Network Design and Communication
+The DHCP server configuration demonstrates:
 
-The hierarchical architecture provides structured communication between different departments and centralized services.
+- DHCP service enabled.
+- Pool name: serverPool.
+- Starting IP address: 192.168.0.2.
+- Subnet mask: 255.255.255.0.
+- Maximum number of users: 254.
 
-The core layer manages backbone connectivity, the distribution layer manages network traffic between segments, and the access layer provides connectivity to end devices.
+<img width="958" height="492" alt="06-dhcp-server-configuration" src="https://github.com/user-attachments/assets/1f9d48b0-554d-403f-bcc0-e1dc6746ac44" />
 
-DHCP simplifies IP address management, while the centralized server farm provides essential network services.
-
-**Network Topology Diagram – Lab 3**
-
-<img width="720" height="330" alt="image" src="https://github.com/user-attachments/assets/9d0f3375-3e22-4c09-8c5b-2a49081b9145" />
-
-*Figure 3: Proposed Multi-Layer Enterprise Network showing core, distribution, and access layers with routers, switches, workstations, and centralized servers.*
+*Figure 6: DHCP server configuration in Cisco Packet Tracer.*
 
 ---
 
-## 7. IP Addressing and Subnetting Plan
+# 7. Network Connectivity and Verification
 
-IP addressing is an important part of network design because it identifies devices and enables communication between different network segments.
+Network connectivity and device status can be verified using Cisco IOS commands and PC command prompts.
 
-Private IPv4 address ranges are proposed for the three network designs.
+## 7.1 Ping Test
 
-The subnetting approach separates departments, branch offices, and enterprise services into independent logical networks.
+The `ping` command verifies communication between network devices.
 
-The proposed addressing schemes use /24 subnets for LAN segments and /30 subnets for point-to-point router connections.
+The provided test screenshot shows replies from the destination IP address 10.2.2.20, with four packets received and zero packet loss.
 
-## 8. Network Architecture and Communication
+<img width="583" height="327" alt="07-successful-ping-test" src="https://github.com/user-attachments/assets/17626e13-4f9f-4032-ad2b-fa57e26a5f0a" />
 
-The three network designs demonstrate different approaches to enterprise communication.
+*Figure 7: Successful ping test demonstrating IP connectivity.*
 
-| Topology | Main Networking Concept |
+## 7.2 Router Interface Verification
+
+The `show ip interface brief` command displays interface IP addresses and their operational status.
+
+It helps identify whether router interfaces are configured and operational.
+
+<img width="535" height="480" alt="08-router-interface-verification" src="https://github.com/user-attachments/assets/e42b1423-1fda-4410-a959-08630973f453" />
+
+*Figure 8: Router interface verification using the show ip interface brief command.*
+
+## 7.3 Important Verification Commands
+
+| Command | Purpose |
 |---|---|
-| Campus LAN | VLAN Segmentation and Inter-VLAN Routing |
-| Branch Office | Static Routing and WAN Connectivity |
-| Multi-Layer Enterprise | Hierarchical Architecture and DHCP |
+| `show ip interface brief` | Displays router interface status |
+| `show ip route` | Displays the routing table |
+| `show vlan brief` | Displays VLAN information |
+| `ping` | Tests network connectivity |
+| `tracert` | Displays the network path to a destination |
 
-These architectures demonstrate how routers, switches, and end devices work together to provide communication across different network environments.
+---
 
-## 9. Network Verification Approach
+# 8. Learning Outcomes
 
-Network connectivity and device configurations can be evaluated using Cisco IOS commands.
+Through this project, the following networking concepts are explored:
 
-The following commands are relevant to the proposed designs:
+- Understanding enterprise network topology design.
+- Learning Campus LAN and Branch Office architecture.
+- Understanding VLAN creation and segmentation.
+- Learning IPv4 addressing and subnetting.
+- Understanding static routing concepts.
+- Exploring DHCP server configuration.
+- Performing network connectivity testing.
+- Understanding router and switch verification commands.
 
-**Router Interface Verification**
-```bash
-show ip interface brief
-```
+# 9. Conclusion
 
-**Routing Table Verification**
-```bash
-show ip route
-```
+This project provides an understanding of enterprise network design using Cisco Packet Tracer. The three network scenarios demonstrate Campus LAN connectivity, Branch Office communication, and Multi-Layer Enterprise architecture.
 
-**VLAN Verification**
-```bash
-show vlan brief
-```
+The supporting configuration and verification screenshots illustrate important networking concepts such as VLAN segmentation, static routing, DHCP, and connectivity testing.
 
-**Connectivity Testing**
-```bash
-ping <destination-ip>
-```
-
-**Path Verification**
-```bash
-tracert <destination-ip>
-```
-
-These commands help examine interface status, routing information, VLAN configuration, and end-to-end connectivity.
-
-## 10. Workshop Overview
-
-This project is based on the Cisco Networking Certification (CCNA Practical Labs) workshop titled **Design and Simulate Three Enterprise Network Topologies**.
-
-The workshop focuses on applying networking concepts to three different enterprise scenarios through topology planning, device selection, IP addressing, network segmentation, and routing concepts.
-
-The activity provides an opportunity to understand real-world enterprise network structures and develop practical knowledge of Cisco networking technologies.
-
-## 11. Learning Outcomes
-
-Through this workshop, the following concepts are explored:
-
-- Understanding different enterprise network topologies.
-- Learning how routers and switches are used in network infrastructures.
-- Understanding IPv4 addressing and subnetting.
-- Exploring VLAN segmentation and inter-VLAN routing.
-- Understanding static routing between branch networks.
-- Learning hierarchical network architecture.
-- Understanding DHCP and centralized server management.
-- Developing knowledge of network planning and design.
-
-## 12. Conclusion
-
-The Network Design and Topology Creation workshop provides an understanding of how enterprise network infrastructures are planned and organized using Cisco Packet Tracer.
-
-The three proposed designs demonstrate different networking environments, including educational campuses, geographically distributed branch offices, and large enterprise organizations.
-
-By exploring network architecture, device selection, IP addressing, VLAN segmentation, routing, and centralized services, this project strengthens fundamental networking knowledge and provides a foundation for further learning in CCNA networking concepts.
+The project strengthens fundamental networking knowledge and provides a foundation for further learning in CCNA networking concepts.
